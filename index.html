@@ -11,7 +11,21 @@
 <body>
     <div class="background-overlay"></div>
 
-    <main class="wedding-card">
+    <!-- Heart Envelope Wrapper (Initial State) -->
+    <div id="envelope-container" class="envelope-container">
+        <div class="heart-envelope" id="invitation-trigger">
+            <div class="envelope-content">
+                <span class="heart">❤️</span>
+                <p class="invitation-text">Invitation</p>
+            </div>
+        </div>
+        <p class="click-hint">點擊開啟邀請函</p>
+    </div>
+
+    <!-- Wedding Card (Hidden Initially) -->
+    <main class="wedding-card" id="main-card" style="display: none;">
+        <button class="close-btn" id="close-card-btn">&times;</button>
+        
         <div class="decor decor-tl">✨</div>
         <div class="decor decor-br">✨</div>
 
@@ -31,7 +45,7 @@
             <p class="location">夢幻城堡精品酒店 / 璀璨之星廳</p>
         </div>
 
-        <button class="rsvp-button" id="rsvp-btn">進入我們的童話</button>
+        <button class="rsvp-button" id="rsvp-btn">確認出席</button>
     </main>
 
     <script src="all.js"></script>

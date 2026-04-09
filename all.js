@@ -1,17 +1,41 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const trigger = document.getElementById('invitation-trigger');
+    const closeBtn = document.getElementById('close-card-btn');
+    const envelopeContainer = document.getElementById('envelope-container');
+    const mainCard = document.getElementById('main-card');
     const rsvpBtn = document.getElementById('rsvp-btn');
     
-    rsvpBtn.addEventListener('click', () => {
-        rsvpBtn.textContent = '✨ 願望成真 ✨';
-        rsvpBtn.style.background = 'linear-gradient(45deg, #ffd700, #ff80ab)';
+    // Open Card
+    trigger.addEventListener('click', () => {
+        envelopeContainer.style.opacity = '0';
+        envelopeContainer.style.pointerEvents = 'none';
         
-        // Fairytale sparkle sound or alert
         setTimeout(() => {
-            alert('願每一位嘉賓都能在我們的婚禮中感受到愛與魔法！');
-        }, 500);
+            envelopeContainer.style.display = 'none';
+            mainCard.style.display = 'block';
+            createSparkles();
+        }, 300);
+    });
+
+    // Close Card
+    closeBtn.addEventListener('click', () => {
+        mainCard.style.animation = 'cardClose 0.5s ease forwards';
         
-        // Add a "sparkle" animation effect if needed
-        createSparkles();
+        setTimeout(() => {
+            mainCard.style.display = 'none';
+            mainCard.style.animation = ''; // Reset animation
+            envelopeContainer.style.display = 'block';
+            setTimeout(() => {
+                envelopeContainer.style.opacity = '1';
+                envelopeContainer.style.pointerEvents = 'auto';
+            }, 10);
+        }, 500);
+    });
+
+    // RSVP Logic
+    rsvpBtn.addEventListener('click', () => {
+        rsvpBtn.textContent = '✨ 期待您的光臨 ✨';
+        alert('願每一位嘉賓都能在我們的婚禮中感受到愛與魔法！');
     });
 
     function createSparkles() {
@@ -24,11 +48,12 @@ document.addEventListener('DOMContentLoaded', () => {
             sparkle.style.fontSize = Math.random() * 20 + 10 + 'px';
             sparkle.style.opacity = '0';
             sparkle.style.transition = 'all 1s ease';
+            sparkle.style.zIndex = '9999';
             document.body.appendChild(sparkle);
             
             setTimeout(() => {
                 sparkle.style.opacity = '1';
-                sparkle.style.transform = `translateY(-${Math.random() * 50}px)`;
+                sparkle.style.transform = `translateY(-${Math.random() * 100}px)`;
             }, 10);
             
             setTimeout(() => {

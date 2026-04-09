@@ -5,7 +5,7 @@
     --secondary-color: #f3e5f5; /* Fairy Lavender */
     --text-color: #4a148c; /* Deep Purple */
     --accent-color: #ff80ab; /* Sparkle Pink */
-    --glass-bg: rgba(255, 255, 255, 0.75);
+    --glass-bg: rgba(255, 255, 255, 0.82);
     --font-heading: 'Dancing Script', cursive;
     --font-serif: 'Playfair Display', serif;
     --font-body: 'Montserrat', sans-serif;
@@ -29,7 +29,6 @@ body {
     overflow-x: hidden;
 }
 
-/* Magic Sparkle Effect Overlay */
 .background-overlay {
     position: fixed;
     top: 0;
@@ -41,33 +40,133 @@ body {
     z-index: -1;
 }
 
+/* --- Heart Envelope Styles --- */
+.envelope-container {
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.5s ease;
+    animation: floatingHeart 3s ease-in-out infinite;
+}
+
+@keyframes floatingHeart {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.heart-envelope {
+    background: white;
+    width: 180px;
+    height: 120px;
+    border-radius: 10px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid var(--primary-color);
+    transition: transform 0.3s ease;
+}
+
+.heart-envelope:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.heart-envelope::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 90px solid transparent;
+    border-right: 90px solid transparent;
+    border-top: 60px solid var(--primary-color);
+    border-radius: 10px 10px 0 0;
+    opacity: 0.3;
+}
+
+.envelope-content {
+    z-index: 2;
+    text-align: center;
+}
+
+.heart {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 5px;
+    animation: beat 1s infinite alternate;
+}
+
+@keyframes beat {
+    to { transform: scale(1.2); }
+}
+
+.invitation-text {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: var(--text-color);
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.click-hint {
+    margin-top: 15px;
+    color: white;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+/* --- Wedding Card Styles --- */
 .wedding-card {
     background: var(--glass-bg);
-    backdrop-filter: blur(8px);
+    backdrop-filter: blur(12px);
     width: 90%;
     max-width: 580px;
     padding: 4rem 3rem;
-    border-radius: 40px 10px 40px 10px; /* Asymmetric fairytale style */
-    box-shadow: 0 30px 60px rgba(74, 20, 140, 0.2), inset 0 0 20px rgba(255, 215, 0, 0.3);
-    border: 3px solid rgba(255, 215, 0, 0.4);
+    border-radius: 40px 10px 40px 10px;
+    box-shadow: 0 40px 80px rgba(74, 20, 140, 0.3), inset 0 0 20px rgba(255, 215, 0, 0.4);
+    border: 4px solid var(--primary-color);
     text-align: center;
     position: relative;
     overflow: hidden;
-    animation: floatingCard 6s ease-in-out infinite, fadeIn 1.5s ease-out;
+    z-index: 10;
+    animation: cardOpen 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-@keyframes floatingCard {
-    0%, 100% { transform: translateY(0) rotate(-0.5deg); }
-    50% { transform: translateY(-15px) rotate(0.5deg); }
+@keyframes cardOpen {
+    from { opacity: 0; transform: scale(0.5) translateY(100px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
-@keyframes fadeIn {
-    from { opacity: 0; transform: scale(0.9); }
-    to { opacity: 1; transform: scale(1); }
+@keyframes cardClose {
+    from { opacity: 1; transform: scale(1) translateY(0); }
+    to { opacity: 0; transform: scale(0.5) translateY(100px); }
 }
 
-.title-container {
-    margin-bottom: 2rem;
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    background: rgba(74, 14, 140, 0.1);
+    border: 2px solid var(--primary-color);
+    border-radius: 50%;
+    color: var(--text-color);
+    font-size: 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 20;
+}
+
+.close-btn:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: rotate(90deg);
 }
 
 .title-container h1 {
@@ -75,11 +174,10 @@ body {
     font-size: 3.5rem;
     color: var(--text-color);
     margin-bottom: 0.5rem;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
 }
 
 .subtitle {
-    font-size: 1rem;
+    font-size: 0.9rem;
     text-transform: uppercase;
     letter-spacing: 6px;
     color: var(--accent-color);
@@ -92,7 +190,6 @@ body {
     margin: 2.5rem 0;
     line-height: 1;
     color: var(--text-color);
-    position: relative;
 }
 
 .names span {
@@ -100,12 +197,6 @@ body {
     font-size: 2.5rem;
     color: var(--primary-color);
     margin: 0 1rem;
-    animation: pulse 2s ease-in-out infinite;
-}
-
-@keyframes pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.2); }
 }
 
 .details {
@@ -119,7 +210,6 @@ body {
     font-size: 1.6rem;
     font-weight: 700;
     margin-bottom: 0.8rem;
-    color: var(--text-color);
 }
 
 .location {
@@ -138,41 +228,15 @@ body {
     font-size: 1.2rem;
     font-weight: 700;
     cursor: pointer;
-    transition: all 0.4s ease;
     box-shadow: 0 10px 25px rgba(255, 128, 171, 0.4);
     text-transform: uppercase;
     letter-spacing: 3px;
-    position: relative;
-    z-index: 1;
-}
-
-.rsvp-button::after {
-    content: '✨';
-    position: absolute;
-    right: 20px;
-    top: 50%;
-    transform: translateY(-50%);
-    opacity: 0;
     transition: 0.3s;
 }
 
 .rsvp-button:hover {
-    transform: scale(1.1) rotate(2deg);
+    transform: translateY(-5px);
     box-shadow: 0 15px 35px rgba(255, 128, 171, 0.6);
-}
-
-.rsvp-button:hover::after {
-    opacity: 1;
-    right: 15px;
-}
-
-/* Magic Sparkles */
-.sparkle {
-    position: absolute;
-    width: 20px;
-    height: 20px;
-    pointer-events: none;
-    z-index: -1;
 }
 
 .decor {
@@ -181,12 +245,6 @@ body {
     color: var(--primary-color);
     opacity: 0.15;
     z-index: -1;
-    animation: rotateDecor 20s linear infinite;
-}
-
-@keyframes rotateDecor {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
 }
 
 .decor-tl { top: -20px; left: -20px; }
