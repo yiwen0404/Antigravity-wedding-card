@@ -1,0 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Montserrat:wght@100..900&display=swap');
+
+:root {
+    --primary-color: #ffd700; /* Magic Gold */
+    --secondary-color: #f3e5f5; /* Fairy Lavender */
+    --text-color: #4a148c; /* Deep Purple */
+    --accent-color: #ff80ab; /* Sparkle Pink */
+    --glass-bg: rgba(255, 255, 255, 0.75);
+    --font-heading: 'Dancing Script', cursive;
+    --font-serif: 'Playfair Display', serif;
+    --font-body: 'Montserrat', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text-color);
+    background: url('fairytale_bg.png') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+/* Magic Sparkle Effect Overlay */
+.background-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, rgba(243, 229, 245, 0.2) 100%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.wedding-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(8px);
+    width: 90%;
+    max-width: 580px;
+    padding: 4rem 3rem;
+    border-radius: 40px 10px 40px 10px; /* Asymmetric fairytale style */
+    box-shadow: 0 30px 60px rgba(74, 20, 140, 0.2), inset 0 0 20px rgba(255, 215, 0, 0.3);
+    border: 3px solid rgba(255, 215, 0, 0.4);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    animation: floatingCard 6s ease-in-out infinite, fadeIn 1.5s ease-out;
+}
+
+@keyframes floatingCard {
+    0%, 100% { transform: translateY(0) rotate(-0.5deg); }
+    50% { transform: translateY(-15px) rotate(0.5deg); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.title-container {
+    margin-bottom: 2rem;
+}
+
+.title-container h1 {
+    font-family: var(--font-heading);
+    font-size: 3.5rem;
+    color: var(--text-color);
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.subtitle {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 6px;
+    color: var(--accent-color);
+    font-weight: 700;
+}
+
+.names {
+    font-family: var(--font-heading);
+    font-size: 4.5rem;
+    margin: 2.5rem 0;
+    line-height: 1;
+    color: var(--text-color);
+    position: relative;
+}
+
+.names span {
+    display: inline-block;
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin: 0 1rem;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.details {
+    margin-top: 2rem;
+    border-top: 2px dashed rgba(255, 215, 0, 0.3);
+    padding-top: 2.5rem;
+}
+
+.date {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    color: var(--text-color);
+}
+
+.location {
+    font-style: italic;
+    color: #5e35b1;
+    font-size: 1.2rem;
+}
+
+.rsvp-button {
+    margin-top: 3rem;
+    padding: 1.2rem 3.5rem;
+    background: linear-gradient(45deg, var(--accent-color), var(--primary-color));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 25px rgba(255, 128, 171, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    position: relative;
+    z-index: 1;
+}
+
+.rsvp-button::after {
+    content: '✨';
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.rsvp-button:hover {
+    transform: scale(1.1) rotate(2deg);
+    box-shadow: 0 15px 35px rgba(255, 128, 171, 0.6);
+}
+
+.rsvp-button:hover::after {
+    opacity: 1;
+    right: 15px;
+}
+
+/* Magic Sparkles */
+.sparkle {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.decor {
+    position: absolute;
+    font-size: 6rem;
+    color: var(--primary-color);
+    opacity: 0.15;
+    z-index: -1;
+    animation: rotateDecor 20s linear infinite;
+}
+
+@keyframes rotateDecor {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.decor-tl { top: -20px; left: -20px; }
+.decor-br { bottom: -20px; right: -20px; }
